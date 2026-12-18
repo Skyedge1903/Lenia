@@ -39,27 +39,25 @@ https://github.com/Wartets/Lenia-Simulation
 
 Le travail présenté ici s’en distingue toutefois par plusieurs choix forts.
 
-Le moteur de calcul repose sur NumPy et l’utilisation massive de la FFT afin de rendre les convolutions suffisamment rapides pour un affichage fluide. Une attention particulière a été portée aux performances afin de permettre un fonctionnement **temps réel**, directement observable dans un navigateur.
+Le navigateur exécute la simulation dans un Web Worker. La convolution périodique additionne les contributions des cellules non nulles aux trois noyaux du modèle d’origine. La grille de calcul reste en virgule flottante. WebGL 2 reconstruit un champ continu par interpolation cubique, avec un rendu Canvas 2D lissé si WebGL est indisponible. Le serveur distribue des fichiers statiques sur le port 8050.
 
-Le rendu a été volontairement simplifié et externalisé vers le navigateur via un flux vidéo JPEG. Une méthode spécifique a été mise en place pour **réduire drastiquement la bande passante consommée**, tout en conservant une bonne lisibilité visuelle et une fréquence d’images stable.
+Pour lancer la préversion, exécuter `node preview.js` puis ouvrir http://127.0.0.1:8176/. Les tests s’exécutent avec `node --test tests/field.test.js`. L’ancienne application Flask et son flux JPEG sont conservés dans [archive/original](archive/original).
 
-L’interface web repose sur Flask côté serveur et sur un rendu Canvas côté client, sans dépendance lourde ni framework complexe.
-
-
+La colonie et la rencontre utilisent des rotations d’une forme prélevée dans la grille d’origine, sur un milieu de 160 × 160. Le mode Original conserve la grille 350 × 350. Le mode Aléatoire utilise 144 × 144 pour limiter le coût du bruit dense. Le pas de temps reste à 0,1. La vitesse ajuste le nombre de générations affichées et le réglage σ multiplie les trois largeurs de croissance. Le sillage et la palette modifient seulement l’affichage.
 
 ## États initiaux et émergence
 
-Deux modes de fonctionnement sont proposés.
+Quatre modes de fonctionnement sont proposés.
 
-Le mode principal démarre à partir d’un **état initial préconfiguré**, permettant d’observer immédiatement une structure déjà formée. Ce choix a été fait afin d’éviter un temps d’attente parfois long avant l’émergence spontanée.
+Le mode Original démarre à partir d’un **état initial préconfiguré**, permettant d’observer immédiatement une structure déjà formée. Ce choix a été fait afin d’éviter un temps d’attente parfois long avant l’émergence spontanée.
 
 ![Etat initial 1](lenia_save.png)
 
-Un second mode, accessible via la route `/random`, initialise le système avec du bruit aléatoire. Dans ce cas, il est possible d’observer l’émergence progressive de structures organisées à partir du chaos initial, lorsque les conditions le permettent.
+Le mode Aléatoire, accessible via la route `/random`, initialise le système avec du bruit aléatoire. Dans ce cas, il est possible d’observer l’émergence progressive de structures organisées à partir du chaos initial, lorsque les conditions le permettent.
 
 <img src="img/random.png" alt="Etat initial 2" width="33%">
 
-Dans les deux cas, le système évolue ensuite librement, sans intervention.
+Le système évolue ensuite librement.
 
 
 ## Ce que montre ce projet

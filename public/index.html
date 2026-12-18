@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#090711" />
+    <title>Lenia · 518</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/lab.css" />
+    <script type="module" src="/lab.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="https://518.fr/"
+        ><img src="/brand.png" alt="" />518
+        <small>COMPUTATIONAL<br />FRONTIER</small></a
+      ><span class="crumb">SIMULATIONS &nbsp; / &nbsp; <b>LENIA</b></span
+      ><span class="live"><i></i> <span id="status">INITIALISATION</span></span>
+    </header>
+    <main>
+      <section class="stage">
+        <div class="scope">
+          <canvas
+            aria-label="Milieu Lenia. Cliquez pour ajouter un Orbium."
+            width="800"
+            height="800"
+          ></canvas>
+          <div class="line">
+            <span>FIG. 01 &nbsp; / &nbsp; <b id="name">Colonie</b></span
+            ><span id="fps">— FPS</span>
+          </div>
+          <div class="line bottom">
+            <span id="gen">GÉN. 000000</span><span id="size"></span>
+          </div>
+          <div id="empty" hidden>Milieu éteint · Cliquez pour ensemencer</div>
+        </div>
+        <div class="transport">
+          <button id="pause" class="primary">Ⅱ &nbsp; Pause</button
+          ><button id="step" title="Avancer d’une génération">
+            ▷│ <span>Un pas</span></button
+          ><button id="reset">↺ &nbsp; Relancer</button
+          ><button id="full" aria-label="Plein écran" title="Plein écran">
+            ⛶
+          </button>
+        </div>
+      </section>
+      <aside>
+        <div class="eyebrow">518 / LABORATOIRE DE VIE</div>
+        <h1>Lenia<span>.</span></h1>
+        <p>
+          Simulation en temps réel de vie artificielle&nbsp;: des formes
+          complexes émergent de règles continues simples.
+        </p>
+        <fieldset>
+          <legend>01 &nbsp; Milieu initial</legend>
+          <div class="modes">
+            <button data-mode="colony" aria-pressed="true">Colonie</button
+            ><button data-mode="meeting">Rencontre</button
+            ><button data-mode="original">Original</button
+            ><button data-mode="random">Aléatoire</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>02 &nbsp; Dynamique</legend>
+          <label for="speed">Vitesse <output id="rate"></output></label
+          ><input
+            id="speed"
+            type="range"
+            min="0.25"
+            max="1"
+            step="0.05"
+            value="1"
+          />
+          <label for="scale"
+            >Largeur de croissance σ <output id="width"></output></label
+          ><input
+            id="scale"
+            type="range"
+            min="0.88"
+            max="1.12"
+            step=".01"
+            value="1"
+          />
+        </fieldset>
+        <fieldset>
+          <legend>03 &nbsp; Observation</legend>
+          <div class="options">
+            <label><input type="checkbox" id="trail" checked />Sillage</label
+            ><label><input type="checkbox" id="color" />Spectral</label>
+          </div>
+        </fieldset>
+        <p class="hint">
+          Clique dans le milieu pour y faire apparaître de nouvelles cellules.
+        </p>
+      </aside>
+    </main>
+    <footer>
+      <span>ORBIUM &nbsp; / &nbsp; <span id="engine">LOCAL</span></span
+      ><a href="https://github.com/Skyedge1903/Lenia">Code source ↗</a>
+    </footer>
+  </body>
+</html>
